@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { FontSizeControl } from "./font-size-control";
+import { PrayerText } from "./prayer-text";
 import { categories, prayers, type Category, type Prayer } from "./prayers";
 
 /** Minúsculas e sem acentos, para "gloria" encontrar "Glória". */
@@ -168,7 +169,7 @@ export function PrayerLibrary() {
                   </span>
                 )}
                 <span className="line-clamp-2 text-sm text-stone-600 dark:text-stone-300">
-                  {prayer.portuguese}
+                  <PrayerText text={prayer.portuguese} />
                 </span>
                 <span className="mt-auto pt-1 text-sm font-semibold text-red-800 dark:text-red-300">
                   Rezar{" "}
@@ -297,7 +298,7 @@ function PrayerDialog({
           lang={language === "latin" ? "la" : "pt-BR"}
           className="mt-8 font-serif text-lg leading-loose whitespace-pre-line sm:text-xl"
         >
-          {text}
+          <PrayerText text={text} />
         </p>
       </div>
     </dialog>
