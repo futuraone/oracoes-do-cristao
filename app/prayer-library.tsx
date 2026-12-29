@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { FontSizeControl } from "./font-size-control";
 import { categories, prayers, type Category, type Prayer } from "./prayers";
 
 /** Minúsculas e sem acentos, para "gloria" encontrar "Glória". */
@@ -197,6 +198,8 @@ export function PrayerLibrary() {
         )}
       </main>
 
+      <FontSizeControl className="fixed right-4 bottom-4 z-10 shadow-lg" />
+
       {selected && (
         <PrayerDialog
           key={selected.id}
@@ -273,18 +276,21 @@ function PrayerDialog({
               Disponível em português
             </span>
           )}
-          <button
-            type="button"
-            onClick={() =>
-              navigator.clipboard?.writeText(text).then(
-                () => setCopied(true),
-                () => setCopied(false),
-              )
-            }
-            className="cursor-pointer text-sm font-semibold text-red-800 hover:underline dark:text-red-300"
-          >
-            {copied ? "Copiado ✓" : "Copiar texto"}
-          </button>
+          <div className="flex items-center gap-4">
+            <FontSizeControl />
+            <button
+              type="button"
+              onClick={() =>
+                navigator.clipboard?.writeText(text).then(
+                  () => setCopied(true),
+                  () => setCopied(false),
+                )
+              }
+              className="cursor-pointer text-sm font-semibold text-red-800 hover:underline dark:text-red-300"
+            >
+              {copied ? "Copiado ✓" : "Copiar texto"}
+            </button>
+          </div>
         </div>
 
         <p
