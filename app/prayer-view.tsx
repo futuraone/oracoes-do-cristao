@@ -1,0 +1,67 @@
+"use client";
+
+import { useState } from "react";
+import { PrayerText } from "./prayer-text";
+import type { Prayer } from "./prayers";
+
+export function PrayerView({ prayer }: { prayer: Prayer }) {
+  const [language, setLanguage] = useState<"portuguese" | "latin">("portuguese");
+  const [copied, setCopied] = useState(false);
+  const text = prayer[language] ?? prayer.portuguese;
+
+  return (
+    <article>
+      <p className="flex items-center gap-3 text-xs font-bold tracking-widest text-amber-700 uppercase dark:text-amber-400">
+        <span aria-hidden className="h-px w-6 bg-current" />
+        {prayer.categories.join(" · ")}
+      </p>
+      <h1 className="mt-2 font-serif text-3xl font-semibold text-balance sm:text-4xl">
+        {language === "latin" ? prayer.latinTitle : prayer.title}
+      </h1>
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-b border-amber-500/30 pb-3">
+        {prayer.latin ? (
+          <div className="flex rounded-full bg-stone-200/70 p-1 text-sm font-semibold dark:bg-stone-800">
+            {(["portuguese", "latin"] as const).map((option) => (
+              <button
+                key={option}
+                type="button"
+                aria-pressed={language === option}
+                onClick={() => {
+                  setLanguage(option);
+                  setCopied(false);
+                }}
+                className="cursor-pointer rounded-full px-4 py-1.5 aria-pressed:bg-white aria-pressed:shadow dark:aria-pressed:bg-stone-600"
+              >
+                {option === "latin" ? "Latim" : "Português"}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <span className="text-sm text-stone-500 dark:text-stone-400">
+            Disponível em português
+          </span>
+        )}
+        <button
+          type="button"
+          onClick={() =>
+            navigator.clipboard?.writeText(text).then(
+              () => setCopied(true),
+              () => setCopied(false),
+            )
+          }
+          className="cursor-pointer text-sm font-bold text-red-800 hover:underline dark:text-red-300"
+        >
+          {copied ? "Copiado ✓" : "Copiar texto"}
+        </button>
+      </div>
+
+      <p
+        lang={language === "latin" ? "la" : "pt-BR"}
+        className="mt-6 font-serif text-lg leading-loose whitespace-pre-line sm:text-xl"
+      >
+        <PrayerText text={text} />
+      </p>
+    </article>
+  );
+}

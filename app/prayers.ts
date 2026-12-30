@@ -11,7 +11,8 @@ export type Prayer = {
   id: string;
   title: string;
   latinTitle?: string;
-  category: Category;
+  /** A primeira é a principal; uma oração pode ter várias. */
+  categories: [Category, ...Category[]];
   /** Palavras extras para a pesquisa. */
   keywords: string;
   portuguese: string;
@@ -23,7 +24,7 @@ export const prayers: Prayer[] = [
     id: "sinal-da-cruz",
     title: "Sinal da Cruz",
     latinTitle: "Signum Crucis",
-    category: "Essenciais",
+    categories: ["Essenciais", "Do dia a dia"],
     keywords: "início bênção trindade persignar",
     portuguese: `Pelo sinal da santa cruz, livrai-nos, Deus, nosso Senhor, dos nossos inimigos.
 
@@ -36,7 +37,7 @@ In nomine Patris, et Filii, et Spiritus Sancti. Amen.`,
     id: "pai-nosso",
     title: "Pai Nosso",
     latinTitle: "Pater Noster",
-    category: "Essenciais",
+    categories: ["Essenciais"],
     keywords: "oração do senhor jesus terço",
     portuguese: `Pai nosso que estais nos céus,
 santificado seja o vosso nome;
@@ -65,7 +66,7 @@ sed libera nos a malo. Amen.`,
     id: "ave-maria",
     title: "Ave Maria",
     latinTitle: "Ave Maria",
-    category: "Nossa Senhora",
+    categories: ["Essenciais", "Nossa Senhora"],
     keywords: "maria mãe terço rosário",
     portuguese: `Ave Maria, cheia de graça,
 o Senhor é convosco;
@@ -88,7 +89,7 @@ nunc et in hora mortis nostrae. Amen.`,
     id: "gloria",
     title: "Glória ao Pai",
     latinTitle: "Gloria Patri",
-    category: "Essenciais",
+    categories: ["Essenciais"],
     keywords: "doxologia trindade terço",
     portuguese: `Glória ao Pai, e ao Filho, e ao Espírito Santo.
 Como era no princípio, agora e sempre. Amém.`,
@@ -100,7 +101,7 @@ et in saecula saeculorum. Amen.`,
     id: "credo",
     title: "Credo (Símbolo dos Apóstolos)",
     latinTitle: "Symbolum Apostolorum",
-    category: "Essenciais",
+    categories: ["Essenciais"],
     keywords: "creio fé profissão terço",
     portuguese: `Creio em Deus Pai todo-poderoso,
 criador do céu e da terra;
@@ -145,7 +146,7 @@ vitam aeternam. Amen.`,
     id: "salve-rainha",
     title: "Salve Rainha",
     latinTitle: "Salve Regina",
-    category: "Nossa Senhora",
+    categories: ["Nossa Senhora"],
     keywords: "maria misericórdia terço rosário",
     portuguese: `Salve, Rainha, Mãe de misericórdia,
 vida, doçura e esperança nossa, salve!
@@ -178,7 +179,7 @@ R. Ut digni efficiamur promissionibus Christi. Amen.`,
     id: "lembrai-vos",
     title: "Lembrai-vos",
     latinTitle: "Memorare",
-    category: "Nossa Senhora",
+    categories: ["Nossa Senhora"],
     keywords: "são bernardo maria socorro intercessão aflição",
     portuguese: `Lembrai-vos, ó piíssima Virgem Maria,
 que nunca se ouviu dizer
@@ -214,7 +215,7 @@ sed audi propitia et exaudi. Amen.`,
     id: "angelus",
     title: "O Anjo do Senhor (Ângelus)",
     latinTitle: "Angelus Domini",
-    category: "Nossa Senhora",
+    categories: ["Nossa Senhora", "Do dia a dia"],
     keywords: "meio-dia encarnação anunciação",
     portuguese: `V. O Anjo do Senhor anunciou a Maria.
 R. E ela concebeu do Espírito Santo.
@@ -231,7 +232,8 @@ Ave Maria…
 V. Rogai por nós, santa Mãe de Deus.
 R. Para que sejamos dignos das promessas de Cristo.
 
-Oremos: Infundi, Senhor, como vos pedimos, a vossa graça em nossas almas, para que nós, que conhecemos pela anunciação do Anjo a encarnação de Jesus Cristo, vosso Filho, cheguemos por sua paixão e cruz à glória da ressurreição. Pelo mesmo Cristo, nosso Senhor. Amém.`,
+V. Oremos: Infundi, Senhor, como vos pedimos, a vossa graça em nossas almas, para que nós, que conhecemos pela anunciação do Anjo a encarnação de Jesus Cristo, vosso Filho, cheguemos por sua paixão e cruz à glória da ressurreição. Pelo mesmo Cristo, nosso Senhor.
+R. Amém.`,
     latin: `V. Angelus Domini nuntiavit Mariae.
 R. Et concepit de Spiritu Sancto.
 Ave Maria…
@@ -247,13 +249,14 @@ Ave Maria…
 V. Ora pro nobis, sancta Dei Genetrix.
 R. Ut digni efficiamur promissionibus Christi.
 
-Oremus: Gratiam tuam, quaesumus, Domine, mentibus nostris infunde; ut qui, Angelo nuntiante, Christi Filii tui incarnationem cognovimus, per passionem eius et crucem ad resurrectionis gloriam perducamur. Per eundem Christum Dominum nostrum. Amen.`,
+V. Oremus: Gratiam tuam, quaesumus, Domine, mentibus nostris infunde; ut qui, Angelo nuntiante, Christi Filii tui incarnationem cognovimus, per passionem eius et crucem ad resurrectionis gloriam perducamur. Per eundem Christum Dominum nostrum.
+R. Amen.`,
   },
   {
     id: "vinde-espirito-santo",
     title: "Vinde, Espírito Santo",
     latinTitle: "Veni, Sancte Spiritus",
-    category: "Espírito Santo e Anjos",
+    categories: ["Espírito Santo e Anjos"],
     keywords: "sabedoria estudo discernimento luz",
     portuguese: `Vinde, Espírito Santo,
 enchei os corações dos vossos fiéis
@@ -262,7 +265,8 @@ e acendei neles o fogo do vosso amor.
 V. Enviai o vosso Espírito e tudo será criado.
 R. E renovareis a face da terra.
 
-Oremos: Ó Deus, que instruístes os corações dos vossos fiéis com a luz do Espírito Santo, fazei que apreciemos retamente todas as coisas segundo o mesmo Espírito e gozemos da sua consolação. Por Cristo, nosso Senhor. Amém.`,
+V. Oremos: Ó Deus, que instruístes os corações dos vossos fiéis com a luz do Espírito Santo, fazei que apreciemos retamente todas as coisas segundo o mesmo Espírito e gozemos da sua consolação. Por Cristo, nosso Senhor.
+R. Amém.`,
     latin: `Veni, Sancte Spiritus,
 reple tuorum corda fidelium,
 et tui amoris in eis ignem accende.
@@ -270,13 +274,14 @@ et tui amoris in eis ignem accende.
 V. Emitte Spiritum tuum et creabuntur.
 R. Et renovabis faciem terrae.
 
-Oremus: Deus, qui corda fidelium Sancti Spiritus illustratione docuisti, da nobis in eodem Spiritu recta sapere, et de eius semper consolatione gaudere. Per Christum Dominum nostrum. Amen.`,
+V. Oremus: Deus, qui corda fidelium Sancti Spiritus illustratione docuisti, da nobis in eodem Spiritu recta sapere, et de eius semper consolatione gaudere. Per Christum Dominum nostrum.
+R. Amen.`,
   },
   {
     id: "santo-anjo",
     title: "Santo Anjo do Senhor",
     latinTitle: "Angele Dei",
-    category: "Espírito Santo e Anjos",
+    categories: ["Espírito Santo e Anjos", "Do dia a dia"],
     keywords: "anjo da guarda proteção criança dormir",
     portuguese: `Santo Anjo do Senhor,
 meu zeloso guardador,
@@ -293,7 +298,7 @@ rege et guberna. Amen.`,
     id: "sao-miguel",
     title: "Oração a São Miguel Arcanjo",
     latinTitle: "Sancte Michaël Archangele",
-    category: "Espírito Santo e Anjos",
+    categories: ["Espírito Santo e Anjos"],
     keywords: "proteção combate mal defesa",
     portuguese: `São Miguel Arcanjo, defendei-nos no combate,
 sede o nosso refúgio contra as maldades
@@ -317,7 +322,7 @@ divina virtute in infernum detrude. Amen.`,
     id: "ato-de-contricao",
     title: "Ato de Contrição",
     latinTitle: "Actus Contritionis",
-    category: "Do dia a dia",
+    categories: ["Do dia a dia"],
     keywords: "confissão perdão pecado arrependimento noite",
     portuguese: `Meu Deus, eu me arrependo, de todo o coração,
 de vos ter ofendido,
@@ -339,7 +344,7 @@ peccandique occasiones proximas fugiturum. Amen.`,
     id: "alma-de-cristo",
     title: "Alma de Cristo",
     latinTitle: "Anima Christi",
-    category: "Do dia a dia",
+    categories: ["Do dia a dia"],
     keywords: "comunhão eucaristia missa santo inácio",
     portuguese: `Alma de Cristo, santificai-me.
 Corpo de Cristo, salvai-me.
@@ -372,7 +377,7 @@ in saecula saeculorum. Amen.`,
     id: "antes-das-refeicoes",
     title: "Antes das Refeições",
     latinTitle: "Benedictio Mensae",
-    category: "Do dia a dia",
+    categories: ["Do dia a dia"],
     keywords: "comida mesa alimento almoço jantar bênção",
     portuguese: `Abençoai-nos, Senhor,
 a nós e a estes dons
@@ -386,7 +391,7 @@ Per Christum Dominum nostrum. Amen.`,
   {
     id: "sao-francisco",
     title: "Oração de São Francisco",
-    category: "Do dia a dia",
+    categories: ["Do dia a dia"],
     keywords: "paz instrumento amor perdão",
     portuguese: `Senhor, fazei-me instrumento de vossa paz.
 Onde houver ódio, que eu leve o amor;
