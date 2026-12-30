@@ -45,7 +45,7 @@ export default async function PrayerPage({
             aria-label={category}
             className="rounded-2xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900"
           >
-            <h2 className="px-3 font-serif text-lg font-semibold">
+            <h2 className="mx-3 border-b-2 border-amber-400 pb-2 text-sm font-extrabold tracking-widest text-red-800 uppercase dark:text-amber-300">
               {category}
             </h2>
             <ul className="mt-2">

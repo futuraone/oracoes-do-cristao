@@ -50,13 +50,13 @@ export function FontSizeControl({ className = "" }: { className?: string }) {
   }, [size]);
 
   const buttonClass =
-    "size-10 cursor-pointer rounded-full font-serif font-bold transition hover:bg-black/5 disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent dark:hover:bg-white/10";
+    "size-8 cursor-pointer rounded-full font-serif font-bold transition hover:bg-white/15 disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent";
 
   return (
     <div
       role="group"
       aria-label="Tamanho da letra"
-      className={`flex items-center rounded-full border border-stone-300 bg-white p-1 text-stone-900 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 ${className}`}
+      className={`flex h-10 items-center rounded-full bg-white/15 px-0.5 text-white ${className}`}
     >
       <button
         type="button"

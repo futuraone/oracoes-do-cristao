@@ -3,6 +3,14 @@
 @theme inline {
   --font-sans: var(--font-nunito-sans);
   --font-serif: var(--font-lora);
+  --animate-menu: menu 250ms ease-out;
+
+  @keyframes menu {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
 }
 
 :root {

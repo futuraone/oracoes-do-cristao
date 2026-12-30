@@ -83,7 +83,7 @@ export function SearchBox({ className = "" }: { className?: string }) {
       }}
       className={`relative ${className}`}
     >
-      <div className="flex items-center gap-2 rounded-full bg-white px-4 text-stone-900 focus-within:ring-4 focus-within:ring-amber-300/60 dark:bg-stone-900 dark:text-stone-100">
+      <div className="flex h-10 items-center gap-2 rounded-full bg-white px-4 text-stone-900 focus-within:ring-4 focus-within:ring-amber-300/60 dark:bg-stone-900 dark:text-stone-100">
         <svg
           aria-hidden
           viewBox="0 0 24 24"
