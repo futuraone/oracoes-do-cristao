@@ -22,3 +22,61 @@
     scroll-behavior: smooth;
   }
 }
+
+/* Texto dos artigos, que vem em Markdown e não recebe classes. */
+@layer components {
+  .artigo {
+    @apply leading-relaxed break-words text-stone-700 dark:text-stone-300;
+
+    & > * + * {
+      @apply mt-4;
+    }
+
+    h2,
+    h3,
+    h4 {
+      @apply font-serif font-semibold text-balance text-stone-900 dark:text-stone-100;
+    }
+
+    h2 {
+      @apply text-2xl;
+    }
+
+    h3 {
+      @apply mt-10 text-xl;
+    }
+
+    h4 {
+      @apply mt-6 text-lg;
+    }
+
+    a {
+      @apply font-semibold text-red-800 underline dark:text-red-300;
+    }
+
+    ul {
+      @apply list-disc space-y-1 pl-6;
+    }
+
+    blockquote {
+      @apply space-y-3 rounded-r-xl border-l-4 border-amber-400 bg-amber-50 px-5 py-4 font-serif dark:bg-stone-900;
+    }
+
+    hr {
+      @apply mt-10 border-amber-500/30;
+    }
+
+    table {
+      @apply w-full border-collapse text-left text-sm;
+    }
+
+    th,
+    td {
+      @apply border border-stone-200 px-3 py-2 align-top dark:border-stone-700;
+    }
+
+    th {
+      @apply bg-stone-100 font-bold dark:bg-stone-800;
+    }
+  }
+}

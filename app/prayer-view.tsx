@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PrayerText } from "./prayer-text";
+import { PrayerText, stripTags } from "./prayer-text";
 import type { Prayer } from "./prayers";
 
 export function PrayerView({ prayer }: { prayer: Prayer }) {
@@ -18,6 +18,11 @@ export function PrayerView({ prayer }: { prayer: Prayer }) {
       <h1 className="mt-2 font-serif text-3xl font-semibold text-balance sm:text-4xl">
         {language === "latin" ? prayer.latinTitle : prayer.title}
       </h1>
+      {prayer.comment && (
+        <p className="mt-2 font-serif text-sm text-red-700 italic dark:text-red-400">
+          {prayer.comment}
+        </p>
+      )}
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-b border-amber-500/30 pb-3">
         {prayer.latin ? (
@@ -45,7 +50,7 @@ export function PrayerView({ prayer }: { prayer: Prayer }) {
         <button
           type="button"
           onClick={() =>
-            navigator.clipboard?.writeText(text).then(
+            navigator.clipboard?.writeText(stripTags(text)).then(
               () => setCopied(true),
               () => setCopied(false),
             )
@@ -58,7 +63,7 @@ export function PrayerView({ prayer }: { prayer: Prayer }) {
 
       <p
         lang={language === "latin" ? "la" : "pt-BR"}
-        className="mt-6 font-serif text-lg leading-loose whitespace-pre-line sm:text-xl"
+        className="mt-6 rounded-2xl border border-amber-500/30 bg-white px-5 py-6 font-serif text-lg leading-loose whitespace-pre-line shadow-lg shadow-amber-900/5 sm:px-8 sm:text-xl dark:bg-stone-900 dark:shadow-none"
       >
         <PrayerText text={text} />
       </p>

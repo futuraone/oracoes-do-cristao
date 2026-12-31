@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Article } from "../article";
+import { getArticle } from "../articles";
 import { PrayerView } from "../prayer-view";
 import { prayers } from "../prayers";
 
@@ -25,10 +27,12 @@ export default async function PrayerPage({
 }: PageProps<"/[id]">) {
   const prayer = await findPrayer(params);
   if (!prayer) notFound();
+  const article = await getArticle(prayer.id);
 
   return (
     <main className="mx-auto grid w-full max-w-6xl grow content-start gap-10 px-6 py-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
-      <div>
+      {/* min-w-0 impede que uma tabela larga estique a coluna. */}
+      <div className="min-w-0">
         <Link
           href="/"
           className="mb-4 inline-block text-sm font-bold text-red-800 hover:underline dark:text-red-300"
@@ -36,6 +40,7 @@ export default async function PrayerPage({
           ← Todas as orações
         </Link>
         <PrayerView key={prayer.id} prayer={prayer} />
+        {article && <Article markdown={article} />}
       </div>
 
       <aside className="flex flex-col gap-4 self-start">

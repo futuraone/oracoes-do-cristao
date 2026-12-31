@@ -15,6 +15,8 @@ export type Prayer = {
   categories: [Category, ...Category[]];
   /** Palavras extras para a pesquisa. */
   keywords: string;
+  /** Explicação curta, exibida antes do texto da oração. */
+  comment?: string;
   portuguese: string;
   latin?: string;
 };
@@ -26,6 +28,7 @@ export const prayers: Prayer[] = [
     latinTitle: "Signum Crucis",
     categories: ["Essenciais", "Do dia a dia"],
     keywords: "início bênção trindade persignar",
+    comment: "Reza-se no início e no fim das orações, traçando a cruz sobre si.",
     portuguese: `Pelo sinal da santa cruz, livrai-nos, Deus, nosso Senhor, dos nossos inimigos.
 
 Em nome do Pai, e do Filho, e do Espírito Santo. Amém.`,
@@ -39,6 +42,7 @@ In nomine Patris, et Filii, et Spiritus Sancti. Amen.`,
     latinTitle: "Pater Noster",
     categories: ["Essenciais"],
     keywords: "oração do senhor jesus terço",
+    comment: "A oração que o próprio Jesus ensinou aos discípulos (Mateus 6,9-13).",
     portuguese: `Pai nosso que estais nos céus,
 santificado seja o vosso nome;
 venha a nós o vosso reino;
@@ -68,6 +72,7 @@ sed libera nos a malo. Amen.`,
     latinTitle: "Ave Maria",
     categories: ["Essenciais", "Nossa Senhora"],
     keywords: "maria mãe terço rosário",
+    comment: "Une a saudação do Anjo e a de Isabel a um pedido de intercessão.",
     portuguese: `Ave Maria, cheia de graça,
 o Senhor é convosco;
 bendita sois vós entre as mulheres,
@@ -91,6 +96,7 @@ nunc et in hora mortis nostrae. Amen.`,
     latinTitle: "Gloria Patri",
     categories: ["Essenciais"],
     keywords: "doxologia trindade terço",
+    comment: "Breve louvor à Santíssima Trindade, rezado ao fim de cada dezena do terço.",
     portuguese: `Glória ao Pai, e ao Filho, e ao Espírito Santo.
 Como era no princípio, agora e sempre. Amém.`,
     latin: `Gloria Patri, et Filio, et Spiritui Sancto.
@@ -103,6 +109,7 @@ et in saecula saeculorum. Amen.`,
     latinTitle: "Symbolum Apostolorum",
     categories: ["Essenciais"],
     keywords: "creio fé profissão terço",
+    comment: "Profissão de fé, rezada no início do terço.",
     portuguese: `Creio em Deus Pai todo-poderoso,
 criador do céu e da terra;
 e em Jesus Cristo, seu único Filho, nosso Senhor,
@@ -148,6 +155,7 @@ vitam aeternam. Amen.`,
     latinTitle: "Salve Regina",
     categories: ["Nossa Senhora"],
     keywords: "maria misericórdia terço rosário",
+    comment: "Antífona mariana, rezada tradicionalmente ao final do terço.",
     portuguese: `Salve, Rainha, Mãe de misericórdia,
 vida, doçura e esperança nossa, salve!
 A vós bradamos, os degredados filhos de Eva;
@@ -181,6 +189,7 @@ R. Ut digni efficiamur promissionibus Christi. Amen.`,
     latinTitle: "Memorare",
     categories: ["Nossa Senhora"],
     keywords: "são bernardo maria socorro intercessão aflição",
+    comment: "Oração de confiança na intercessão de Maria, muito difundida a partir de São Bernardo.",
     portuguese: `Lembrai-vos, ó piíssima Virgem Maria,
 que nunca se ouviu dizer
 que algum daqueles que têm recorrido à vossa proteção,
@@ -217,6 +226,7 @@ sed audi propitia et exaudi. Amen.`,
     latinTitle: "Angelus Domini",
     categories: ["Nossa Senhora", "Do dia a dia"],
     keywords: "meio-dia encarnação anunciação",
+    comment: "Reza-se tradicionalmente às 6h, ao meio-dia e às 18h. No Tempo Pascal, é substituída pelo Rainha do Céu.",
     portuguese: `V. O Anjo do Senhor anunciou a Maria.
 R. E ela concebeu do Espírito Santo.
 Ave Maria…
@@ -258,6 +268,7 @@ R. Amen.`,
     latinTitle: "Veni, Sancte Spiritus",
     categories: ["Espírito Santo e Anjos"],
     keywords: "sabedoria estudo discernimento luz",
+    comment: "Para pedir luz antes de estudar, decidir ou iniciar um trabalho.",
     portuguese: `Vinde, Espírito Santo,
 enchei os corações dos vossos fiéis
 e acendei neles o fogo do vosso amor.
@@ -283,6 +294,7 @@ R. Amen.`,
     latinTitle: "Angele Dei",
     categories: ["Espírito Santo e Anjos", "Do dia a dia"],
     keywords: "anjo da guarda proteção criança dormir",
+    comment: "Oração ao Anjo da Guarda, muito ensinada às crianças.",
     portuguese: `Santo Anjo do Senhor,
 meu zeloso guardador,
 se a ti me confiou a piedade divina,
@@ -300,6 +312,7 @@ rege et guberna. Amen.`,
     latinTitle: "Sancte Michaël Archangele",
     categories: ["Espírito Santo e Anjos"],
     keywords: "proteção combate mal defesa",
+    comment: "Composta pelo Papa Leão XIII para pedir proteção contra o mal.",
     portuguese: `São Miguel Arcanjo, defendei-nos no combate,
 sede o nosso refúgio contra as maldades
 e ciladas do demônio.
@@ -324,6 +337,7 @@ divina virtute in infernum detrude. Amen.`,
     latinTitle: "Actus Contritionis",
     categories: ["Do dia a dia"],
     keywords: "confissão perdão pecado arrependimento noite",
+    comment: "Para o exame de consciência à noite e para a Confissão.",
     portuguese: `Meu Deus, eu me arrependo, de todo o coração,
 de vos ter ofendido,
 porque sois tão bom e amável.
@@ -346,8 +360,9 @@ peccandique occasiones proximas fugiturum. Amen.`,
     latinTitle: "Anima Christi",
     categories: ["Do dia a dia"],
     keywords: "comunhão eucaristia missa santo inácio",
+    comment: "Muito rezada como ação de graças depois da Comunhão.",
     portuguese: `Alma de Cristo, santificai-me.
-Corpo de Cristo, salvai-me.
+Corpo de Cristo, <i>salvai-me</i>.
 Sangue de Cristo, inebriai-me.
 Água do lado de Cristo, lavai-me.
 Paixão de Cristo, confortai-me.
@@ -379,6 +394,7 @@ in saecula saeculorum. Amen.`,
     latinTitle: "Benedictio Mensae",
     categories: ["Do dia a dia"],
     keywords: "comida mesa alimento almoço jantar bênção",
+    comment: "Para abençoar os alimentos antes de comer.",
     portuguese: `Abençoai-nos, Senhor,
 a nós e a estes dons
 que da vossa liberalidade vamos receber.
@@ -393,6 +409,7 @@ Per Christum Dominum nostrum. Amen.`,
     title: "Oração de São Francisco",
     categories: ["Do dia a dia"],
     keywords: "paz instrumento amor perdão",
+    comment: "Atribuída a São Francisco de Assis, mas surgida no início do século XX.",
     portuguese: `Senhor, fazei-me instrumento de vossa paz.
 Onde houver ódio, que eu leve o amor;
 onde houver ofensa, que eu leve o perdão;

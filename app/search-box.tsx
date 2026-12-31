@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { stripTags } from "./prayer-text";
 import { prayers } from "./prayers";
 
 /** Minúsculas e sem acentos, para "gloria" encontrar "Glória". */
@@ -18,8 +19,8 @@ const index = prayers.map((prayer) => ({
       prayer.latinTitle,
       ...prayer.categories,
       prayer.keywords,
-      prayer.portuguese,
-      prayer.latin,
+      stripTags(prayer.portuguese),
+      stripTags(prayer.latin ?? ""),
     ].join(" "),
   ),
 }));
