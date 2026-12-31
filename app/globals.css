@@ -35,7 +35,7 @@
     h2,
     h3,
     h4 {
-      @apply font-serif font-semibold text-balance text-stone-900 dark:text-stone-100;
+      @apply font-serif font-semibold text-balance text-red-800 dark:text-amber-300;
     }
 
     h2 {
