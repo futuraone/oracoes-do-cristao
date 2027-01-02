@@ -28,11 +28,11 @@ export const prayers: Prayer[] = [
     latinTitle: "Signum Crucis",
     categories: ["Essenciais", "Do dia a dia"],
     keywords: "início bênção trindade persignar",
-    comment: "Reza-se no início e no fim das orações, traçando a cruz sobre si.",
+    comment: "Reza-se traçando a cruz sobre si.",
     portuguese: `Pelo sinal da santa cruz, livrai-nos, Deus, nosso Senhor, dos nossos inimigos.
 
 Em nome do Pai, e do Filho, e do Espírito Santo. Amém.`,
-    latin: `Per signum crucis de inimicis nostris libera nos, Deus noster.
+    latin: `Per signum sanctae crucis de inimicis nostris libera nos, Deus noster.
 
 In nomine Patris, et Filii, et Spiritus Sancti. Amen.`,
   },

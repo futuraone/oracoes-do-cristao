@@ -15,6 +15,24 @@ export function PrayerLibrary() {
     <>
       <h1 className="sr-only">Orações do Cristão</h1>
       <main className="mx-auto w-full max-w-6xl grow px-6 py-8">
+        <Link
+          href="/a-oracao"
+          className="group mb-8 flex flex-col gap-4 rounded-2xl border border-amber-400/60 bg-red-950 p-6 text-white shadow-lg transition hover:border-amber-300 hover:shadow-xl sm:flex-row sm:items-center sm:justify-between sm:p-8"
+        >
+          <span className="flex flex-col gap-1.5">
+            <span className="text-xs font-bold tracking-widest text-amber-300 uppercase">
+              Artigo em destaque
+            </span>
+            <span className="font-serif text-3xl font-semibold">A Oração</span>
+            <span className="text-red-100">
+              O encontro do homem com Deus e o fundamento da vida cristã
+            </span>
+          </span>
+          <span className="shrink-0 self-start rounded-full bg-amber-400 px-5 py-2.5 font-bold text-red-950 transition group-hover:bg-amber-300 sm:self-center">
+            Ler o artigo →
+          </span>
+        </Link>
+
         <div className="flex flex-wrap justify-center gap-2">
           {[null, ...categories].map((item) => (
             <button

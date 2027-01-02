@@ -61,12 +61,18 @@ export function PrayerView({ prayer }: { prayer: Prayer }) {
         </button>
       </div>
 
-      <p
-        lang={language === "latin" ? "la" : "pt-BR"}
-        className="mt-6 rounded-2xl border border-amber-500/30 bg-white px-5 py-6 font-serif text-lg leading-loose whitespace-pre-line shadow-lg shadow-amber-900/5 sm:px-8 sm:text-xl dark:bg-stone-900 dark:shadow-none"
-      >
-        <PrayerText text={text} />
-      </p>
+      {/* O selo fica sobre a borda, como a legenda de um fieldset. */}
+      <div className="relative mt-8">
+        <span className="absolute top-0 left-5 -translate-y-1/2 rounded-full border border-amber-500/40 bg-white px-3 py-0.5 text-xs font-bold tracking-widest text-red-800 uppercase sm:left-8 dark:bg-stone-900 dark:text-amber-300">
+          Oração
+        </span>
+        <p
+          lang={language === "latin" ? "la" : "pt-BR"}
+          className="rounded-2xl border border-amber-500/30 bg-white px-5 pt-7 pb-6 font-serif text-lg font-medium leading-loose whitespace-pre-line shadow-lg shadow-amber-900/5 sm:px-8 sm:text-xl dark:bg-stone-900 dark:shadow-none"
+        >
+          <PrayerText text={text} />
+        </p>
+      </div>
     </article>
   );
 }
