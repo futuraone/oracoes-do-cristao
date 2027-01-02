@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="#460809"/>
-  <path fill="#ffd230" d="M14 5h4v22h-4zM8 10h16v4h-16z"/>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <path d="M24,0C28.415,0 32,3.585 32,8L32,24C32,28.415 28.415,32 24,32L8,32C3.585,32 0,28.415 0,24L0,8C0,3.585 3.585,0 8,0L24,0Z" style="fill:rgb(70,8,9);"/>
+    <path d="M14,5L18,5L18,27L14,27L14,5ZM8,10L24,10L24,14L8,14L8,10Z" style="fill:rgb(255,210,48);fill-rule:nonzero;"/>
 </svg>
